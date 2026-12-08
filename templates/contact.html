@@ -1,0 +1,132 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Delhi Convent School</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<header>
+    <div class="logo">
+        <h2>DELHI CONVENT</h2>
+        <p>SENIOR SECONDARY SCHOOL</p>
+        <small>Sadri, Rajasthan</small>
+    </div>
+
+        
+    
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="mainNav">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/admissions">Admissions</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/notices">Notices</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+
+</header>
+
+<section class="welcome">
+    <h2>Contact Us</h2>
+    <p>We would love to hear from you!</p>
+</section>
+
+<section class="contact-container">
+
+    <div class="contact-info">
+        <h2>School Information</h2>
+
+        <h3>School Name</h3>
+        <p>Delhi Convent Senior Secondary School</p>
+
+        <h3>Address</h3>
+        <p>Sadri, Rajasthan, India</p>
+
+        <h3>Admissions</h3>
+        <p>Contact the school office for admission enquiries.</p>
+
+        <h3>Location</h3>
+        <p>Sadri, Rajasthan</p>
+    </div>
+
+    <div class="contact-form">
+        <h2>Send Us a Message</h2>
+
+        <form method="POST">
+
+            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+            <input type="text"
+                name="name"
+                placeholder="Your Name" required>
+
+            <input type="email"
+                name="email"
+                placeholder="Your Email" required>
+
+            <input type="tel"
+                name="mobile"
+                placeholder="Your Mobile Number"
+                pattern="[0-9]{10}" maxlength="10" required>
+
+            <textarea name="message"
+                    placeholder="Your Message"
+                    required></textarea>
+
+            <button type="submit" class="btn">
+                Send Message
+            </button>
+
+            {% if message %}
+                <p id="message">{{ message }}</p>
+            {% endif %}
+
+        </form>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 Delhi Convent Senior Secondary School</p>
+    <p>Sadri, Rajasthan, India</p>
+</footer>
+
+
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+
+    menuToggle.addEventListener("click", function() {
+
+        mainNav.classList.toggle("active");
+
+        const isOpen = mainNav.classList.contains("active");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+    });
+
+}
+</script>
+</body>
+</html>

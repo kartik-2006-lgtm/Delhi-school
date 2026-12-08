@@ -1,0 +1,63 @@
+
+{% extends "base.html" %}
+
+{% block title %}Admissions | Delhi Convent School{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+    <h2>Admissions Open</h2>
+    <p>Welcome to Delhi Convent Senior Secondary School, Sadri.</p>
+    <p>Submit your details below to enquire about admission.</p>
+</section>
+
+<section class="form-section">
+
+    <form class="admission-form" method="POST">
+
+        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+
+        <h2>Student Admission Enquiry</h2>
+
+        <label>Student Name</label>
+        <input type="text" name="student"
+               placeholder="Enter student name" required>
+
+        <label>Parent Name</label>
+        <input type="text" name="parent"
+               placeholder="Enter parent name" required>
+
+        <label>Mobile Number</label>
+        <input type="tel" name="mobile"
+               placeholder="Enter 10 digit mobile number"
+               pattern="[0-9]{10}" maxlength="10" required>
+
+        <label>Class Applying For</label>
+        <select name="class_name" required>
+            <option value="">Select Class</option>
+            <option>Nursery</option>
+            <option>LKG</option>
+            <option>UKG</option>
+            {% for i in range(1, 13) %}
+                <option>Class {{ i }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Address</label>
+        <textarea name="address"
+                  placeholder="Enter your address"
+                  required></textarea>
+
+        <button type="submit" class="btn">
+            Submit Enquiry
+        </button>
+
+        {% if message %}
+            <p id="message">{{ message }}</p>
+        {% endif %}
+
+    </form>
+
+</section>
+
+{% endblock %}

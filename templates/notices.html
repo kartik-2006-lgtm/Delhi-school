@@ -1,0 +1,40 @@
+
+{% extends "base.html" %}
+
+{% block title %}School Notices | Delhi Convent School{% endblock %}
+
+{% block content %}
+
+<section class="welcome">
+    <h2>School Notice Board</h2>
+    <p>Latest announcements and important information.</p>
+</section>
+
+<section class="notice-container">
+
+    {% for notice in notices %}
+
+    <div class="notice-card">
+
+        <span class="notice-tag">School Announcement</span>
+
+        <h3>{{ notice.title }}</h3>
+
+        <p>{{ notice.description }}</p>
+
+        <small>Delhi Convent Senior Secondary School</small>
+
+    </div>
+
+    {% else %}
+
+    <div class="notice-card">
+        <h3>No Notices Available</h3>
+        <p>New school announcements will appear here.</p>
+    </div>
+
+    {% endfor %}
+
+</section>
+
+{% endblock %}

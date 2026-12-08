@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Delhi Convent Senior Secondary School | Sadri Rajasthan</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<!-- TOP BAR -->
+<div class="top-bar">
+    <p>Welcome to Delhi Convent Senior Secondary School, Sadri</p>
+    <span>Quality Education • Bright Future</span>
+</div>
+
+<!-- HEADER -->
+<header class="main-header">
+
+    <div class="logo">
+        <img src="{{ url_for('static', filename='school-logo.png') }}"
+            alt="Delhi Convent School Logo">
+
+        <div class="logo-text">
+            <h2>DELHI CONVENT</h2>
+            <p>SENIOR SECONDARY SCHOOL</p>
+            <small>Sadri, Rajasthan</small>
+        </div>
+    </div>
+
+    <button class="menu-toggle"
+            id="menuToggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false">
+        ☰
+    </button>
+
+    <nav id="mainNav">
+        <a href="/">Home</a>
+        <a href="/about">About Us</a>
+        <a href="/admissions">Admissions</a>
+        <a href="/gallery">Gallery</a>
+        <a href="/notices">Notices</a>
+        <a href="/contact">Contact</a>
+    </nav>
+
+</header>
+
+<!-- HERO SECTION -->
+<section class="school-hero">
+
+    <div class="hero-overlay">
+
+        <span class="hero-label">WELCOME TO OUR SCHOOL</span>
+
+        <h1>
+            BUILDING A BRIGHTER<br>
+            FUTURE TOGETHER
+        </h1>
+
+        <p>
+            DELHI CONVENT SENIOR SECONDARY SCHOOL
+            <br>
+            Learning Today, Leading Tomorrow
+        </p>
+
+        <div class="hero-buttons">
+            <a href="/admissions" class="btn">Apply for Admission</a>
+            <a href="/about" class="outline-btn">Explore Our School</a>
+        </div>
+
+        <h3 class="school-location">SADRI, RAJASTHAN, INDIA</h3>
+
+    </div>
+
+</section>
+
+<!-- SCHOOL HIGHLIGHTS -->
+<section class="school-highlights">
+
+    <div class="highlight-item">
+        <h3>Education</h3>
+        <p>Learning with Purpose</p>
+    </div>
+
+    <div class="highlight-item">
+        <h3>Development</h3>
+        <p>Growing with Confidence</p>
+    </div>
+
+    <div class="highlight-item">
+        <h3>Values</h3>
+        <p>Building Good Character</p>
+    </div>
+
+</section>
+
+<!-- INTRODUCTION -->
+<section class="school-intro">
+
+    <span class="section-label">ABOUT OUR SCHOOL</span>
+
+    <h2>Welcome to Delhi Convent Senior Secondary School</h2>
+
+    <p>
+        We aim to create a positive learning environment where
+        students can develop knowledge, confidence, discipline
+        and creativity. Our focus is on academic growth and
+        the overall development of every student.
+    </p>
+
+    <a href="/about" class="read-more">Discover More →</a>
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why-school">
+
+    <span class="section-label">OUR COMMITMENT</span>
+
+    <h2>Why Choose Our School?</h2>
+
+    <p class="section-description">
+        Encouraging students to learn, grow and achieve.
+    </p>
+
+    <div class="why-grid">
+
+        <div class="why-card">
+            <div class="feature-icon">📚</div>
+            <h3>Quality Education</h3>
+            <p>Promoting knowledge, understanding and academic development.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="feature-icon">🌟</div>
+            <h3>Student Development</h3>
+            <p>Encouraging confidence, creativity and positive values.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="feature-icon">🏫</div>
+            <h3>Learning Environment</h3>
+            <p>Supporting students in their educational journey.</p>
+        </div>
+
+        <div class="why-card">
+            <div class="feature-icon">🎯</div>
+            <h3>Bright Future</h3>
+            <p>Preparing students for future opportunities and challenges.</p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- OUR FACILITIES -->
+
+<section class="facilities-section">
+
+    <span class="section-label">EXPLORE OUR SCHOOL</span>
+
+    <h2>Our Learning Environment</h2>
+
+    <p class="section-description">
+        Creating opportunities for learning, creativity and growth.
+    </p>
+
+    <div class="facilities-grid">
+
+        <div class="facility-card">
+            <div class="facility-icon">📖</div>
+            <h3>Learning & Reading</h3>
+            <p>Encouraging curiosity and a love of learning.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">⚽</div>
+            <h3>Sports & Activities</h3>
+            <p>Promoting teamwork and active participation.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">💻</div>
+            <h3>Digital Learning</h3>
+            <p>Exploring new ways to learn and understand.</p>
+        </div>
+
+        <div class="facility-card">
+            <div class="facility-icon">🎨</div>
+            <h3>Creative Learning</h3>
+            <p>Encouraging imagination and self-expression.</p>
+        </div>
+
+    </div>
+
+</section>
+<section class="latest-notices">
+
+    <div class="section-heading">
+        <span class="section-label">STAY UPDATED</span>
+        <h2>Latest School Notices</h2>
+        <p>Important announcements from our school.</p>
+    </div>
+
+    <div class="latest-notices-grid">
+
+        {% for notice in notices %}
+
+        <div class="latest-notice-card">
+            <span class="notice-tag">School Announcement</span>
+            <h3>{{ notice.title }}</h3>
+            <p>{{ notice.description }}</p>
+        </div>
+
+        {% else %}
+
+        <div class="latest-notice-card">
+            <h3>No Notices Available</h3>
+            <p>New school announcements will appear here.</p>
+        </div>
+
+        {% endfor %}
+
+    </div>
+
+    <a href="/notices" class="notice-view-btn">View All Notices →</a>
+
+</section>
+<!-- SCHOOL GALLERY PREVIEW -->
+
+<section class="home-gallery">
+
+    <span class="section-label">LIFE AT OUR SCHOOL</span>
+
+    <h2>Our School Gallery</h2>
+
+    <p class="section-description">
+        Explore moments of learning, creativity and school life.
+    </p>
+
+    <div class="home-gallery-grid">
+
+        <div class="gallery-preview-card">
+            <img
+                src="https://images.unsplash.com/photo-1509062522246-3755977927d7"
+                alt="Students learning in a classroom">
+            <h3>Learning Moments</h3>
+        </div>
+
+        <div class="gallery-preview-card">
+            <img
+                src="https://images.unsplash.com/photo-1529390079861-591de354faf5"
+                alt="Students participating in activities">
+            <h3>Student Activities</h3>
+        </div>
+
+        <div class="gallery-preview-card">
+            <img
+                src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45"
+                alt="Students studying together">
+            <h3>School Life</h3>
+        </div>
+
+    </div>
+
+    <a href="/gallery" class="gallery-view-btn">
+        View Full Gallery →
+    </a>
+
+</section>
+
+<!-- PRINCIPAL MESSAGE -->
+<section class="principal-section">
+
+    <div class="principal-content">
+
+        <span class="section-label">A MESSAGE FROM THE PRINCIPAL</span>
+
+        <h2>Education is the Foundation of Success</h2>
+
+        <p>Dear Students and Parents,</p>
+
+        <p>
+            Education is not only about gaining knowledge.
+            It is also about developing character, confidence,
+            responsibility and the ability to make a positive
+            contribution to society.
+        </p>
+
+        <p>
+            We welcome students and parents to be a part of
+            our educational journey.
+        </p>
+
+        <h3>Principal</h3>
+        <small>Delhi Convent Senior Secondary School</small>
+
+    </div>
+
+</section>
+
+<!-- ADMISSION BANNER -->
+<section class="admission-banner">
+
+    <span>ADMISSIONS OPEN</span>
+
+    <h2>Give Your Child a Bright Future</h2>
+
+    <p>
+        Take the first step towards your child's educational journey.
+    </p>
+
+    <a href="/admissions" class="btn">Enquire Now →</a>
+
+</section>
+
+<!-- FOOTER -->
+<footer class="school-footer">
+
+    <div class="footer-logo">
+        <img src="{{ url_for('static', filename='school-logo.png') }}"
+             alt="Delhi Convent School Logo">
+
+        <h3>DELHI CONVENT SENIOR SECONDARY SCHOOL</h3>
+    </div>
+
+    <p>Sadri, Rajasthan, India</p>
+
+    <p>
+        Home |
+        <a href="/about">About</a> |
+        <a href="/admissions">Admissions</a> |
+        <a href="/contact">Contact</a>
+    </p>
+
+    <p>© 2026 Delhi Convent Senior Secondary School</p>
+
+</footer>
+
+<!-- MOBILE NAVIGATION -->
+<script>
+
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+if (menuToggle && mainNav) {
+
+    menuToggle.addEventListener("click", function() {
+
+        mainNav.classList.toggle("active");
+
+        const isOpen = mainNav.classList.contains("active");
+
+        menuToggle.setAttribute("aria-expanded", isOpen);
+
+        menuToggle.setAttribute(
+            "aria-label",
+            isOpen ? "Close navigation menu" : "Open navigation menu"
+        );
+
+        menuToggle.textContent = isOpen ? "✕" : "☰";
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
